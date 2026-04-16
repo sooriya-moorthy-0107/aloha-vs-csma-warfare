@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT - PROTOCOL SIMULATION</title>
+    <!-- Google Fonts for Tactical Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Mermaid.js for Diagrams -->
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ 
+          startOnLoad: true, 
+          theme: 'base',
+          themeVariables: {
+              primaryColor: '#220000',
+              primaryTextColor: '#FFBF00',
+              primaryBorderColor: '#D22B2B',
+              lineColor: '#FF7700',
+              tertiaryColor: '#110000',
+              fontFamily: "'Share Tech Mono', monospace"
+          }
+      });
+    </script>
+</head>
+<body>
+    <div class="monitor-perspective">
+        <div class="screen-container">
+            <div class="scanlines"></div>
+            <div class="grid-overlay"></div>
+            
+            <main class="about-container">
+                <a href="index.html" class="back-link">&lt;&lt; RETURN TO DASHBOARD</a>
+                
+                <h1>UNDERSTANDING THE SIMULATION</h1>
+                
+                <div class="about-content">
+                    <!-- PURE ALOHA SECTION -->
+                    <div class="about-card">
+                        <h2>PURE ALOHA: THE CHAOTIC EXTREME</h2>
+                        <p>In Pure ALOHA, any network station can transmit data immediately whenever it has packets queued. If two stations transmit simultaneously on the shared medium, a <b>collision</b> occurs, resulting in total data loss. Stations are then forced to back off for a randomized wait time before trying again.</p>
+                        <p><b>Simulation Result:</b> As you increase Net Agents (traffic), ALOHA fundamentally lacks coordination. Collisions compound exponentially, causing throughput (the red line) to crash violently. This mimics early, unmanaged radio networks.</p>
+                        
+                        <div class="mermaid-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    participant Node A
+    participant Network
+    participant Node B
+    Node A->>Network: Transmit Packet 1
+    Node B->>Network: Transmit Packet 2
+    Note over Network: COLLISION! (Data Lost)
+    Node A--xNode A: Wait Random Time
+    Node B--xNode B: Wait Random Time
+                            </pre>
+                        </div>
+                    </div>
+
+                    <!-- CSMA/CD SECTION -->
+                    <div class="about-card">
+                        <h2>CSMA/CD: HARMONIC SYNCHRONIZATION</h2>
+                        <p>Carrier Sense Multiple Access with Collision Detection (CSMA/CD) forces stations to <b>listen</b> to the network before taking action. If the wire is busy, they wait. If a collision is somehow detected during execution, they abort their transmission instantly and issue a jam signal so everyone stops.</p>
+                        <p><b>Simulation Result:</b> Because of this strict "listen-before-talk" architecture, data collisions are heavily mitigated. Throughput (the yellow line) remains highly stable and operational even under extreme data overload.</p>
+                        
+                        <div class="mermaid-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    participant Node A
+    participant Network
+    participant Node B
+    Note over Node A: Listen: Network Idle
+    Node A->>Network: Transmit Packet 1
+    Note over Node B: Listen: Network Busy
+    Node B--xNode B: Wait for Idle State
+    Note over Network: Packet 1 Validated
+    Note over Node B: Listen: Network Idle
+    Node B->>Network: Transmit Packet 2
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

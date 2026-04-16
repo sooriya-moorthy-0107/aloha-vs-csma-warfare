@@ -1,0 +1,472 @@
+/* ==============================
+   VARIABLES & THEME
+   ============================== */
+:root {
+    --bg-black: #060606;
+    --border-red: #D22B2B;
+    --text-red: #FF3333;
+    --text-orange: #FF7700;
+    --text-amber: #FFBF00;
+    --text-yellow: #FFFF33;
+    
+    --panel-bg: rgba(10, 5, 0, 0.4);
+    --grid-color: rgba(255, 119, 0, 0.15);
+    
+    --font-tech: 'Share Tech Mono', monospace;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    font-family: var(--font-tech);
+    color: var(--text-orange);
+    overflow: hidden;
+}
+
+/* ==============================
+   PERSPECTIVE & MONITOR
+   ============================== */
+.monitor-perspective {
+    width: 100vw;
+    height: 100vh;
+    perspective: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 90%, #2a0b00 0%, #000 60%);
+    position: relative;
+    /* simulated metallic floor grating below */
+    border-bottom: 20px solid #111;
+}
+
+.monitor-perspective::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    background: repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(20,20,20,0.8) 10px, rgba(20,20,20,0.8) 12px),
+                repeating-linear-gradient(90deg, #050505, #050505 20px, #1a1a1a 20px, #1a1a1a 22px);
+    transform: rotateX(80deg);
+    transform-origin: bottom;
+    z-index: 0;
+    box-shadow: 0 -20px 50px rgba(255, 119, 0, 0.2);
+}
+
+.screen-container {
+    width: 95vw;
+    height: 90vh;
+    background-color: var(--bg-black);
+    position: relative;
+    z-index: 10;
+    border: 8px solid #222;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(255, 51, 51, 0.2), inset 0 0 30px #000;
+    transform: rotateX(2deg); /* slight view from below */
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   EFFECTS (Scanlines, Grid)
+   ============================== */
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+    background-size: 100% 4px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ==============================
+   LAYOUT
+   ============================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr 350px;
+    gap: 20px;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 2px solid rgba(255, 119, 0, 0.3);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==============================
+   LEFT PANEL (CONTROLS)
+   ============================== */
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.mech-button {
+    background: #000;
+    border: 4px solid var(--border-red);
+    color: var(--text-orange);
+    font-family: var(--font-tech);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 10px rgba(210, 43, 43, 0.4);
+    transition: all 0.1s;
+    user-select: none;
+}
+
+.mech-button:active {
+    background: var(--border-red);
+    color: #000;
+    transform: translateY(2px);
+}
+
+.btn-text {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.btn-subtext {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-red);
+    margin-top: 5px;
+}
+
+/* Sliders */
+.slider-container {
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+    padding-top: 10px;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.slider-group label {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.vertical-slider {
+    -webkit-appearance: slider-vertical;
+    width: 20px;
+    height: 160px;
+    background: #111;
+    outline: none;
+    border: 1px solid var(--text-orange);
+}
+
+.vertical-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 40px;
+    height: 20px;
+    background: var(--text-orange);
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+.readout-box {
+    margin-top: 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.8);
+    border: 1px solid var(--text-orange);
+    padding: 5px;
+    width: 80%;
+}
+
+.readout-box span {
+    display: block;
+}
+
+#readout-agents, #readout-overload {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.marker {
+    font-size: 0.7rem;
+    color: #FF5500;
+}
+
+/* ==============================
+   CENTER PANEL (CHART)
+   ============================== */
+.chart-panel {
+    border-color: rgba(255, 51, 51, 0.5);
+    background: rgba(0, 0, 0, 0.6);
+    position: relative;
+    padding: 20px;
+}
+
+.chart-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.chart-header h2 {
+    color: var(--text-orange);
+    font-size: 1.5rem;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 119, 0, 0.5);
+}
+
+.chart-container-inner {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    /* remove align-items to allow canvas to stretch */
+}
+
+/* Add specialized wrapper for Chart.js */
+.canvas-wrapper {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.y-axis-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    margin-right: 15px;
+    font-size: 1.1rem;
+    color: var(--text-red);
+    letter-spacing: 2px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.x-axis-label {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: var(--text-red);
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   RIGHT PANEL (DATA FEED)
+   ============================== */
+.live-data-panel {
+    border-color: rgba(255, 191, 0, 0.5);
+    gap: 20px;
+}
+
+.panel-title {
+    color: var(--text-orange);
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 0 0 15px 0;
+    border-bottom: 2px solid var(--text-orange);
+    padding-bottom: 10px;
+}
+
+.data-box {
+    background: #050505;
+    border: 2px solid #555;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 10px #000;
+}
+
+.box-label {
+    font-size: 1.1rem;
+    color: var(--text-orange);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.box-value {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: right;
+    text-shadow: 0 0 8px currentColor;
+}
+
+.blinking-red {
+    color: var(--text-red);
+    animation: blink 1.5s infinite;
+}
+
+.amber {
+    color: var(--text-amber);
+}
+
+/* Sync Ratio Bar */
+.status-bar-container {
+    width: 100%;
+    height: 15px;
+    background: #222;
+    margin-top: 10px;
+    border: 1px solid var(--text-amber);
+}
+
+.status-bar-fill {
+    height: 100%;
+    background: var(--text-amber);
+    box-shadow: 0 0 10px var(--text-amber);
+    transition: width 0.2s ease;
+}
+
+/* Waveform Setup */
+.waveform-container {
+    height: 60px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    margin-top: 10px;
+}
+
+.waveform-bar {
+    flex: 1;
+    background-color: var(--text-amber);
+    min-height: 5px;
+    transition: height 0.1s ease;
+    box-shadow: 0 0 5px var(--text-amber);
+}
+
+/* Animations */
+@keyframes blink {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--text-red); }
+    50% { opacity: 0.5; text-shadow: none; }
+}
+
+/* ==============================
+   ABOUT PAGE
+   ============================== */
+.about-container {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    padding: 30px;
+    overflow-y: auto;
+    color: var(--text-amber);
+    box-sizing: border-box;
+}
+
+.about-container h1 {
+    text-align: center;
+    color: var(--text-orange);
+    border-bottom: 2px solid var(--text-red);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 119, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.about-card {
+    background: rgba(10, 5, 0, 0.8);
+    border: 2px solid var(--text-red);
+    padding: 20px;
+    box-shadow: inset 0 0 15px #000;
+}
+
+.about-card h2 {
+    color: var(--text-yellow);
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 1px dotted var(--text-red);
+    padding-bottom: 10px;
+}
+
+.about-card p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.mermaid-container {
+    background: #050505;
+    border: 1px solid var(--text-orange);
+    padding: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.about-link {
+    position: absolute;
+    right: 0;
+    top: 5px;
+    color: var(--text-yellow);
+    text-decoration: none;
+    font-size: 1rem;
+    border: 1px solid var(--text-yellow);
+    padding: 5px 10px;
+    background: #000;
+    transition: all 0.2s ease;
+}
+
+.about-link:hover, .back-link:hover {
+    background: var(--border-red);
+    color: #fff;
+    box-shadow: 0 0 10px var(--border-red);
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--text-orange);
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border: 1px solid var(--text-orange);
+    padding: 5px 15px;
+    background: #000;
+    transition: all 0.2s ease;
+}
+
+/* Custom scrollbar */
+.about-container::-webkit-scrollbar {
+    width: 8px;
+}
+.about-container::-webkit-scrollbar-track {
+    background: #000;
+    border-left: 1px solid var(--border-red);
+}
+.about-container::-webkit-scrollbar-thumb {
+    background: var(--text-orange);
+}

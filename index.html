@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORM SIGNAL - COVENANT PROTOCOL SIMULATION</title>
+    <!-- Google Fonts for Tactical Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="monitor-perspective">
+        <div class="screen-container">
+            <div class="scanlines"></div>
+            <div class="grid-overlay"></div>
+            
+            <main class="dashboard-grid">
+                <!-- ================= LEFT PANEL: CONTROLS ================= -->
+                <section class="panel control-panel">
+                    <div class="button-stack">
+                        <button class="mech-button execute-btn" id="btn-execute">
+                            <span class="btn-text">EXECUTE SIM</span>
+                            <span class="btn-subtext">(REPLACES START)</span>
+                        </button>
+                        <button class="mech-button pause-btn" id="btn-pause">
+                            <span class="btn-text">PAUSE CYCLE</span>
+                            <span class="btn-subtext">(REPLACES STOP)</span>
+                        </button>
+                        <button class="mech-button reboot-btn" id="btn-reboot">
+                            <span class="btn-text">REBOOT SYSTEM</span>
+                            <span class="btn-subtext">(REPLACES RESET)</span>
+                        </button>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-group">
+                            <label>NET AGENTS</label>
+                            <input type="range" id="slider-net-agents" min="1" max="2500" value="1000" orient="vertical" class="vertical-slider">
+                            <div class="readout-box">
+                                <span id="readout-agents">1000</span>
+                                <span class="marker">COOL</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-group">
+                            <label>DATA OVERLOAD</label>
+                            <input type="range" id="slider-data-overload" min="0" max="5000" value="2591" orient="vertical" class="vertical-slider">
+                            <div class="readout-box">
+                                <span id="readout-overload">2591</span>
+                                <span class="marker">COOL</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= CENTER PANEL: CHART ================= -->
+                <section class="panel chart-panel">
+                    <div class="chart-header" style="position: relative;">
+                        <h2>PURE ALOHA vs CSMA/CD SIGNALS</h2>
+                        <a href="about.html" class="about-link">ABOUT [?]</a>
+                    </div>
+                    <div class="chart-container-inner">
+                        <div class="y-axis-label">THROUGHPUT EFFICIENCY %</div>
+                        <div class="canvas-wrapper">
+                            <canvas id="simulationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="x-axis-label">SIMULATION TICKS (TIME)</div>
+                </section>
+
+                <!-- ================= RIGHT PANEL: LIVE FEEDS ================= -->
+                <section class="panel live-data-panel">
+                    <h2 class="panel-title">LIVE DATA FEED</h2>
+                    
+                    <div class="data-box" id="collision-box">
+                        <div class="box-label">COLLISION COUNT</div>
+                        <div class="box-value blinking-red" id="val-collisions">321,259</div>
+                    </div>
+
+                    <div class="data-box" id="active-agents-box">
+                        <div class="box-label">ACTIVE AGENTS</div>
+                        <div class="box-value amber" id="val-active-agents">16</div>
+                    </div>
+
+                    <div class="data-box" id="sync-ratio-box">
+                        <div class="box-label">SYNC RATIO</div>
+                        <div class="box-value amber"><span id="val-sync">80</span>%</div>
+                        <div class="status-bar-container">
+                            <div class="status-bar-fill" id="sync-bar" style="width: 80%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="data-box" id="bandwidth-box">
+                        <div class="box-label">BANDWIDTH UTILIZATION</div>
+                        <div class="box-value amber"><span id="val-bandwidth">45</span>%</div>
+                        <div class="waveform-container">
+                            <!-- We will generate waveform bars via JS -->
+                            <div class="waveform-bars" id="waveform"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/chart-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
