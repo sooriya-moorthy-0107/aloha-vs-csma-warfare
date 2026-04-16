@@ -1,6 +1,6 @@
-# Tactical MAC Protocol Simulation: Pure ALOHA vs CSMA/CD
+# Protocol Warfare: Aloha vs CSMA/CD Simulation
 
-A highly visual, gritty game-style web dashboard demonstrating the throughput efficiency differences between Pure ALOHA and Carrier Sense Multiple Access with Collision Detection (CSMA/CD). Built for Computer Communication Networks (CCN) coursework.
+A gritty, tactical protocol warfare dashboard pitting the chaotic data collisions of Pure ALOHA against the harmonic synchronization of CSMA/CD. Built for Computer Communication Networks (CCN) coursework.
 
 ![Dashboard Screenshot](images/dashboard.png)
 
@@ -31,7 +31,7 @@ This project relies purely on absolute core web technologies (HTML, CSS, Vanilla
 ### How to Run
 1.  Clone this repository to your local machine:
     ```bash
-    git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+    git clone https://github.com/sooriya-moorthy-0107/aloha-vs-csma-warfare.git
     ```
 2.  Navigate to the cloned directory.
 3.  Double-click the `index.html` file to open it directly in your browser.
